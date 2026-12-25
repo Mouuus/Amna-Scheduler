@@ -13,6 +13,8 @@ export interface PublicInfo {
   maxUpcomingSlotsPerClient: number;
   maxSlotsPerBooking: number;
   timeZone: string;
+  /** Null when Google sign-in isn't set up. */
+  googleClientId: string | null;
 }
 
 export interface Slot {
@@ -55,7 +57,6 @@ export interface CreateBookingRequest {
   startUtc: string;
   fullName: string;
   phone: string;
-  email: string | null;
   note: string | null;
   language: 'ar' | 'en';
   consent: boolean;
@@ -69,6 +70,15 @@ export type ApiErrorCode =
   | 'not_active'
   | 'limit_reached'
   | 'not_found'
+  | 'unauthorized'
+  | 'forbidden'
+  | 'email_taken'
+  | 'weak_password'
+  | 'invalid_credentials'
+  | 'locked_out'
+  | 'email_not_confirmed'
+  | 'invalid_google_token'
+  | 'invalid_link'
   | 'validation'
   | 'rate_limited'
   | 'network';
@@ -79,6 +89,8 @@ export function apiErrorCode(error: unknown): ApiErrorCode {
   if (error.status === 429) return 'rate_limited';
   const code = error.error?.code;
   if (typeof code === 'string') return code as ApiErrorCode;
+  if (error.status === 401) return 'unauthorized';
+  if (error.status === 403) return 'forbidden';
   if (error.status === 400) return 'validation';
   if (error.status === 404) return 'not_found';
   return 'network';
@@ -98,6 +110,10 @@ export class Api {
 
   createBooking(request: CreateBookingRequest): Observable<Booking> {
     return this.http.post<Booking>('/api/bookings', request);
+  }
+
+  myBookings(): Observable<Booking[]> {
+    return this.http.get<Booking[]>('/api/bookings/mine');
   }
 
   getBooking(token: string): Observable<Booking> {

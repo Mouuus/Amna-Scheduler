@@ -17,6 +17,9 @@ public enum BookingError
     LimitReached,
 }
 
+/// <summary>Who is acting: clients may only touch their own bookings; the coach (Admin) may touch any.</summary>
+public record BookingActor(int UserId, bool IsAdmin);
+
 public record BookingResult(PublicBookingDto? Booking, BookingError? Error)
 {
     public static BookingResult Ok(PublicBookingDto booking) => new(booking, null);
@@ -25,7 +28,7 @@ public record BookingResult(PublicBookingDto? Booking, BookingError? Error)
 
 public class BookingService(AppDbContext db, SlotService slots, TimeProvider clock)
 {
-    public async Task<BookingResult> CreateAsync(CreateBookingRequest request, CancellationToken ct)
+    public async Task<BookingResult> CreateAsync(int userId, CreateBookingRequest request, CancellationToken ct)
     {
         var startUtc = BookingValidation.AsUtc(request.StartUtc);
         var chain = await slots.FindConsecutiveSlotsAsync(startUtc, request.SlotCount, ct);
@@ -39,24 +42,29 @@ public class BookingService(AppDbContext db, SlotService slots, TimeProvider clo
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(hashtext({phone}))", ct);
 
+        var user = await db.Users.SingleAsync(u => u.Id == userId, ct);
+        var client = await db.Clients.FirstOrDefaultAsync(c => c.UserId == userId, ct);
+        if (client is null)
+        {
+            client = new Client { UserId = userId, FullName = user.FullName, CreatedAt = now };
+            db.Clients.Add(client);
+        }
+
+        // The limit counts this account and anyone else booking with the same phone number.
         var settings = await db.Settings.AsNoTracking().SingleAsync(ct);
+        var clientId = client.Id;
         var upcomingSlots = await db.Bookings
-            .Where(b => b.Client!.Phone == phone && b.Status == BookingStatus.Confirmed && b.EndUtc > now)
+            .Where(b => b.Status == BookingStatus.Confirmed && b.EndUtc > now)
+            .Where(b => b.Client!.Phone == phone || (clientId != 0 && b.ClientId == clientId))
             .SumAsync(b => b.SlotCount, ct);
         if (upcomingSlots + request.SlotCount > settings.MaxUpcomingSlotsPerClient)
             return BookingResult.Fail(BookingError.LimitReached);
-        var language = request.Language == "en" ? AppLanguage.En : AppLanguage.Ar;
-        var email = string.IsNullOrWhiteSpace(request.Email) ? null : request.Email.Trim();
 
-        // Returning clients are recognised by phone; keep their latest details.
-        var client = await db.Clients.FirstOrDefaultAsync(c => c.Phone == phone, ct);
-        if (client is null)
-        {
-            client = new Client { FullName = request.FullName!.Trim(), Phone = phone, CreatedAt = now };
-            db.Clients.Add(client);
-        }
+        // Keep the profile up to date with what they entered this time.
+        var language = request.Language == "en" ? AppLanguage.En : AppLanguage.Ar;
         client.FullName = request.FullName!.Trim();
-        client.Email = email ?? client.Email;
+        client.Phone = phone;
+        client.Email = user.Email;
         client.PreferredLanguage = language;
 
         var booking = new Booking
@@ -79,15 +87,15 @@ public class BookingService(AppDbContext db, SlotService slots, TimeProvider clo
         return BookingResult.Ok(await ToDtoAsync(booking, ct));
     }
 
-    public async Task<BookingResult> GetAsync(string token, CancellationToken ct)
+    public async Task<BookingResult> GetAsync(BookingActor actor, string token, CancellationToken ct)
     {
-        var booking = await FindAsync(token, ct);
+        var booking = await FindAsync(actor, token, ct);
         return booking is null ? BookingResult.Fail(BookingError.NotFound) : BookingResult.Ok(await ToDtoAsync(booking, ct));
     }
 
-    public async Task<BookingResult> CancelAsync(string token, CancellationToken ct)
+    public async Task<BookingResult> CancelAsync(BookingActor actor, string token, CancellationToken ct)
     {
-        var booking = await FindAsync(token, ct);
+        var booking = await FindAsync(actor, token, ct);
         if (booking is null) return BookingResult.Fail(BookingError.NotFound);
         if (booking.Status != BookingStatus.Confirmed) return BookingResult.Fail(BookingError.NotActive);
         if (!await CanChangeAsync(booking, ct)) return BookingResult.Fail(BookingError.CancelWindowClosed);
@@ -98,9 +106,9 @@ public class BookingService(AppDbContext db, SlotService slots, TimeProvider clo
         return BookingResult.Ok(await ToDtoAsync(booking, ct));
     }
 
-    public async Task<BookingResult> RescheduleAsync(string token, DateTime newStartUtc, CancellationToken ct)
+    public async Task<BookingResult> RescheduleAsync(BookingActor actor, string token, DateTime newStartUtc, CancellationToken ct)
     {
-        var booking = await FindAsync(token, ct);
+        var booking = await FindAsync(actor, token, ct);
         if (booking is null) return BookingResult.Fail(BookingError.NotFound);
         if (booking.Status != BookingStatus.Confirmed) return BookingResult.Fail(BookingError.NotActive);
         if (!await CanChangeAsync(booking, ct)) return BookingResult.Fail(BookingError.CancelWindowClosed);
@@ -117,9 +125,9 @@ public class BookingService(AppDbContext db, SlotService slots, TimeProvider clo
         return BookingResult.Ok(await ToDtoAsync(booking, ct));
     }
 
-    public async Task<BookingResult> SetPaymentReferenceAsync(string token, string reference, CancellationToken ct)
+    public async Task<BookingResult> SetPaymentReferenceAsync(BookingActor actor, string token, string reference, CancellationToken ct)
     {
-        var booking = await FindAsync(token, ct);
+        var booking = await FindAsync(actor, token, ct);
         if (booking is null) return BookingResult.Fail(BookingError.NotFound);
         if (booking.Status == BookingStatus.Cancelled) return BookingResult.Fail(BookingError.NotActive);
 
@@ -128,8 +136,27 @@ public class BookingService(AppDbContext db, SlotService slots, TimeProvider clo
         return BookingResult.Ok(await ToDtoAsync(booking, ct));
     }
 
-    private Task<Booking?> FindAsync(string token, CancellationToken ct) =>
-        db.Bookings.Include(b => b.Client).FirstOrDefaultAsync(b => b.ManageToken == token, ct);
+    /// <summary>The signed-in client's bookings: upcoming first (soonest first), then past (latest first).</summary>
+    public async Task<IReadOnlyList<PublicBookingDto>> ListMineAsync(int userId, CancellationToken ct)
+    {
+        var now = clock.GetUtcNow().UtcDateTime;
+        var bookings = await db.Bookings.Include(b => b.Client)
+            .Where(b => b.Client!.UserId == userId)
+            .OrderByDescending(b => b.StartUtc)
+            .Take(100)
+            .ToListAsync(ct);
+
+        var ordered = bookings.Where(b => b.EndUtc > now).OrderBy(b => b.StartUtc)
+            .Concat(bookings.Where(b => b.EndUtc <= now));
+        var result = new List<PublicBookingDto>();
+        foreach (var b in ordered) result.Add(await ToDtoAsync(b, ct));
+        return result;
+    }
+
+    // Someone else's booking looks exactly like a missing one, so tokens can't be probed.
+    private Task<Booking?> FindAsync(BookingActor actor, string token, CancellationToken ct) =>
+        db.Bookings.Include(b => b.Client)
+            .FirstOrDefaultAsync(b => b.ManageToken == token && (actor.IsAdmin || b.Client!.UserId == actor.UserId), ct);
 
     private async Task<bool> CanChangeAsync(Booking booking, CancellationToken ct)
     {

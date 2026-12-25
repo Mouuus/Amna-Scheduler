@@ -1,4 +1,3 @@
-using System.Net.Mail;
 using System.Text.RegularExpressions;
 
 namespace AmnaScheduler.Api.Bookings;
@@ -7,7 +6,6 @@ public record CreateBookingRequest(
     DateTime StartUtc,
     string? FullName,
     string? Phone,
-    string? Email,
     string? Note,
     string? Language,
     bool Consent,
@@ -71,8 +69,7 @@ public static partial class BookingValidation
             errors["fullName"] = ["Name is required."];
         if (!IsValidPhone(NormalizePhone(r.Phone)))
             errors["phone"] = ["Enter an Egyptian mobile number like 01012345678."];
-        if (!string.IsNullOrWhiteSpace(r.Email) && !MailAddress.TryCreate(r.Email.Trim(), out _))
-            errors["email"] = ["Email address is not valid."];
+
         if (r.Note is { Length: > MaxNoteLength })
             errors["note"] = [$"Note is limited to {MaxNoteLength} characters."];
         if (r.Language is not (null or "ar" or "en"))

@@ -1,11 +1,13 @@
 using AmnaScheduler.Api.Domain;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace AmnaScheduler.Api.Data;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options)
+    : IdentityDbContext<AppUser, IdentityRole<int>, int>(options)
 {
-    public DbSet<AdminUser> AdminUsers => Set<AdminUser>();
     public DbSet<Settings> Settings => Set<Settings>();
     public DbSet<WeeklyAvailability> WeeklyAvailability => Set<WeeklyAvailability>();
     public DbSet<AvailabilityOverride> AvailabilityOverrides => Set<AvailabilityOverride>();
@@ -14,12 +16,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder b)
     {
-        b.Entity<AdminUser>(e =>
-        {
-            e.HasIndex(x => x.Email).IsUnique();
-            e.Property(x => x.Email).HasMaxLength(200);
-            e.Property(x => x.Name).HasMaxLength(200);
-        });
+        base.OnModelCreating(b); // Identity tables
+
+        b.Entity<AppUser>(e => e.Property(x => x.FullName).HasMaxLength(200));
+        b.Entity<IdentityRole<int>>().HasData(
+            new IdentityRole<int> { Id = 1, Name = Domain.Roles.Admin, NormalizedName = "ADMIN", ConcurrencyStamp = "5b0e4d7c-admin" },
+            new IdentityRole<int> { Id = 2, Name = Domain.Roles.Client, NormalizedName = "CLIENT", ConcurrencyStamp = "8c1f2a9e-client" });
 
         b.Entity<Settings>(e =>
         {
@@ -48,6 +50,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         b.Entity<Client>(e =>
         {
             e.HasIndex(x => x.Phone);
+            e.HasIndex(x => x.UserId).IsUnique();
+            e.HasOne(x => x.User).WithOne(u => u.Client).HasForeignKey<Client>(x => x.UserId);
             e.Property(x => x.FullName).HasMaxLength(200);
             e.Property(x => x.Phone).HasMaxLength(20);
             e.Property(x => x.Email).HasMaxLength(200);

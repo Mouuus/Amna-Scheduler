@@ -1,11 +1,19 @@
+using Microsoft.AspNetCore.Identity;
+
 namespace AmnaScheduler.Api.Domain;
 
-public class AdminUser
+public static class Roles
 {
-    public int Id { get; set; }
-    public required string Email { get; set; }
-    public string PasswordHash { get; set; } = "";
-    public required string Name { get; set; }
+    public const string Admin = "Admin";
+    public const string Client = "Client";
+}
+
+/// <summary>A login: the coach (Admin) or a client. Passwords, lockout and external logins come from Identity.</summary>
+public class AppUser : IdentityUser<int>
+{
+    public string FullName { get; set; } = "";
+    public DateTime CreatedAt { get; set; }
+    public Client? Client { get; set; }
 }
 
 /// <summary>Single-row table (Id = 1) holding everything the coach can configure.</summary>
@@ -63,11 +71,16 @@ public enum AppLanguage
     En = 1
 }
 
+/// <summary>The booking profile of a client account.</summary>
 public class Client
 {
     public int Id { get; set; }
+    public int? UserId { get; set; }
+    public AppUser? User { get; set; }
     public required string FullName { get; set; }
-    public required string Phone { get; set; }
+
+    /// <summary>Empty until a Google sign-in client adds it before their first booking.</summary>
+    public string Phone { get; set; } = "";
     public string? Email { get; set; }
     public AppLanguage PreferredLanguage { get; set; }
     public DateTime CreatedAt { get; set; }

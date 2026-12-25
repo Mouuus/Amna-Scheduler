@@ -29,6 +29,22 @@ npm start
 
 Dev admin login (development only, set in `appsettings.Development.json`): `admin@localhost` / `DevOnly!Change123`.
 
+## Accounts
+
+Clients need an account to book: email + password (email must be confirmed) or "Continue with Google".
+Until Brevo is connected (Phase 4), emails are **written to the API console**. Copy the
+confirmation or reset link from there.
+
+- Roles: `Admin` (the coach) and `Client`. Clients see and change only their own bookings.
+  The admin can open any booking.
+- Session: httpOnly cookie `amna.auth` (SameSite=Strict, 14 days sliding). The API returns 401/403, never redirects.
+- Passwords: at least 8 characters with a digit. Five wrong attempts lock sign-in for 15 minutes.
+- Google: set `Google:ClientId` in appsettings. In Google Cloud Console, add every site origin to
+  **Authorized JavaScript origins**: `http://localhost:4200`, `http://localhost:4201` and the production domain.
+- Email links use `App:LinkBase` (`{lang}` is replaced with `ar` or `en`).
+- Admin account: created on startup from `SeedAdmin:Email` / `SeedAdmin:Password` / `SeedAdmin:Name`
+  if it doesn't exist. In production, set these as environment variables for the first start, then remove them.
+
 ## Tests
 
 ```bash
@@ -41,8 +57,11 @@ cd frontend && npx ng test --watch=false
 - `GET /api/health`
 - `GET /api/public/info`: price, call number, Vodafone Cash number
 - `GET /api/slots?from=2027-01-03&to=2027-01-10`: available slots grouped by Cairo date
-- `POST /api/bookings`: book a slot (instantly confirmed, returns the manage token)
-- `GET /api/bookings/manage/{token}`, `POST …/cancel`, `POST …/reschedule`, `POST …/payment-reference`
+- `POST /api/auth/register`, `/login`, `/logout`, `/google`, `/confirm-email`, `/resend-confirmation`, `/forgot-password`, `/reset-password`
+- `GET /api/auth/me`, `PUT /api/auth/me/profile`
+- `POST /api/bookings` (signed-in client): book a slot (instantly confirmed)
+- `GET /api/bookings/mine`: the signed-in client's bookings
+- `GET /api/bookings/manage/{token}`, `POST …/cancel`, `POST …/reschedule`, `POST …/payment-reference` (owner or admin only)
 
 Backend tests marked `Category=Integration` need the Docker database running. To run only
 the unit tests: `dotnet test --filter Category!=Integration`.
@@ -80,6 +99,7 @@ makes double booking impossible at the database level.
 - [x] Phase 0: scaffolding, database model, i18n/RTL shell
 - [x] Phase 1: availability engine + tests
 - [x] Phase 2: public booking flow (book, confirm, pay instructions, reschedule, cancel)
+- [x] Accounts: email/password + Google sign-in, roles, booking ownership
 - [ ] Phase 3: admin portal
 - [ ] Phase 4: email + reminders
 - [ ] Phase 5: polish and deployment

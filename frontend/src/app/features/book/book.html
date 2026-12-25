@@ -94,15 +94,6 @@
         </div>
 
         <div class="field">
-          <label for="email" i18n="@@fieldEmail">البريد الإلكتروني (اختياري)</label>
-          <input id="email" class="ltr-input" formControlName="email" type="email" autocomplete="email" />
-          <span class="hint" i18n="@@fieldEmailHint">لإرسال تأكيد الحجز وتذكير قبل الجلسة.</span>
-          @if (form.controls.email.touched && form.controls.email.invalid) {
-            <span class="error" i18n="@@fieldEmailError">البريد الإلكتروني غير صحيح.</span>
-          }
-        </div>
-
-        <div class="field">
           <label for="note" i18n="@@fieldNote">ملاحظة (اختياري)</label>
           <textarea id="note" formControlName="note" rows="3"></textarea>
           <span class="hint" i18n="@@fieldNoteHint">لا تكتب تفاصيل خاصة هنا، يمكنك الحديث عنها في الجلسة.</span>

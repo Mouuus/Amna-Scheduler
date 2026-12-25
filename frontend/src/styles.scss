@@ -152,3 +152,9 @@ h3 {
   unicode-bidi: isolate;
   display: inline-block;
 }
+
+// Emails, phones and passwords are typed left-to-right even on Arabic pages.
+.ltr-input {
+  direction: ltr;
+  text-align: start;
+}

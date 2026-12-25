@@ -1,4 +1,7 @@
+using System.Security.Claims;
+using AmnaScheduler.Api.Auth;
 using AmnaScheduler.Api.Bookings;
+using AmnaScheduler.Api.Domain;
 
 namespace AmnaScheduler.Api.Endpoints;
 
@@ -6,31 +9,35 @@ public static class BookingEndpoints
 {
     public static void MapBookingEndpoints(this IEndpointRouteBuilder app)
     {
-        var api = app.MapGroup("/api/bookings").RequireRateLimiting("booking");
+        // Booking requires a signed-in account.
+        var api = app.MapGroup("/api/bookings").RequireRateLimiting("booking").RequireAuthorization();
 
-        api.MapPost("/", async (CreateBookingRequest request, BookingService bookings, CancellationToken ct) =>
+        api.MapPost("/", async (CreateBookingRequest request, ClaimsPrincipal user, BookingService bookings, CancellationToken ct) =>
         {
             var errors = BookingValidation.Validate(request);
             if (errors.Count > 0) return Results.ValidationProblem(errors);
 
-            var result = await bookings.CreateAsync(request, ct);
+            var result = await bookings.CreateAsync(user.UserId(), request, ct);
             return result.Booking is { } b
                 ? Results.Created($"/api/bookings/manage/{b.ManageToken}", b)
                 : ToProblem(result.Error!.Value);
-        });
+        }).RequireAuthorization(Policies.Client);
+
+        api.MapGet("/mine", async (ClaimsPrincipal user, BookingService bookings, CancellationToken ct) =>
+            Results.Ok(await bookings.ListMineAsync(user.UserId(), ct)));
 
         var manage = api.MapGroup("/manage/{token}");
 
-        manage.MapGet("/", async (string token, BookingService bookings, CancellationToken ct) =>
-            ToResult(await bookings.GetAsync(token, ct)));
+        manage.MapGet("/", async (string token, ClaimsPrincipal user, BookingService bookings, CancellationToken ct) =>
+            ToResult(await bookings.GetAsync(Actor(user), token, ct)));
 
-        manage.MapPost("/cancel", async (string token, BookingService bookings, CancellationToken ct) =>
-            ToResult(await bookings.CancelAsync(token, ct)));
+        manage.MapPost("/cancel", async (string token, ClaimsPrincipal user, BookingService bookings, CancellationToken ct) =>
+            ToResult(await bookings.CancelAsync(Actor(user), token, ct)));
 
-        manage.MapPost("/reschedule", async (string token, RescheduleRequest request, BookingService bookings, CancellationToken ct) =>
-            ToResult(await bookings.RescheduleAsync(token, request.StartUtc, ct)));
+        manage.MapPost("/reschedule", async (string token, RescheduleRequest request, ClaimsPrincipal user, BookingService bookings, CancellationToken ct) =>
+            ToResult(await bookings.RescheduleAsync(Actor(user), token, request.StartUtc, ct)));
 
-        manage.MapPost("/payment-reference", async (string token, PaymentReferenceRequest request, BookingService bookings, CancellationToken ct) =>
+        manage.MapPost("/payment-reference", async (string token, PaymentReferenceRequest request, ClaimsPrincipal user, BookingService bookings, CancellationToken ct) =>
         {
             var reference = request.Reference?.Trim() ?? "";
             if (reference.Length is 0 or > BookingValidation.MaxReferenceLength)
@@ -38,9 +45,11 @@ public static class BookingEndpoints
                 {
                     ["reference"] = [$"Enter 1 to {BookingValidation.MaxReferenceLength} characters."]
                 });
-            return ToResult(await bookings.SetPaymentReferenceAsync(token, reference, ct));
+            return ToResult(await bookings.SetPaymentReferenceAsync(Actor(user), token, reference, ct));
         });
     }
+
+    private static BookingActor Actor(ClaimsPrincipal user) => new(user.UserId(), user.IsInRole(Roles.Admin));
 
     private static IResult ToResult(BookingResult result) =>
         result.Booking is { } b ? Results.Ok(b) : ToProblem(result.Error!.Value);

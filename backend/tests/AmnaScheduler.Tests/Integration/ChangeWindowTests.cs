@@ -8,9 +8,12 @@ namespace AmnaScheduler.Tests.Integration;
 
 /// <summary>Moves the clock forward, so it gets its own API instance and database.</summary>
 [Trait("Category", "Integration")]
-public class ChangeWindowTests(ApiFactory factory) : IClassFixture<ApiFactory>
+public class ChangeWindowTests(ApiFactory factory) : IClassFixture<ApiFactory>, IAsyncLifetime
 {
-    private readonly HttpClient _http = factory.CreateClient();
+    private HttpClient _http = null!;
+
+    public async Task InitializeAsync() => _http = await factory.SignedInClientAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
 
     // Sunday 3 Jan 2027, 10:00 Cairo.
     private static readonly DateTime SessionStartUtc = new(2027, 1, 3, 8, 0, 0, DateTimeKind.Utc);
@@ -18,7 +21,7 @@ public class ChangeWindowTests(ApiFactory factory) : IClassFixture<ApiFactory>
     private async Task<PublicBookingDto> BookAsync(DateTime startUtc)
     {
         var response = await _http.PostAsJsonAsync("/api/bookings",
-            new CreateBookingRequest(startUtc, "Test Client", "01012345678", null, null, "en", true));
+            new CreateBookingRequest(startUtc, "Test Client", "01012345678", null, "en", true));
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         return (await response.Content.ReadFromJsonAsync<PublicBookingDto>())!;
     }

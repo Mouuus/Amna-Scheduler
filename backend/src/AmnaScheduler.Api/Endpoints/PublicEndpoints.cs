@@ -15,7 +15,7 @@ public static class PublicEndpoints
 
         api.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
-        api.MapGet("/public/info", async (AppDbContext db, CancellationToken ct) =>
+        api.MapGet("/public/info", async (AppDbContext db, IConfiguration config, CancellationToken ct) =>
         {
             var s = await db.Settings.AsNoTracking().SingleAsync(ct);
             return Results.Ok(new
@@ -30,6 +30,8 @@ public static class PublicEndpoints
                 s.MaxUpcomingSlotsPerClient,
                 MaxSlotsPerBooking = Math.Min(BookingValidation.MaxSlotsPerBooking, s.MaxUpcomingSlotsPerClient),
                 s.TimeZone,
+                // Public by design: Google Sign-In needs it in the browser.
+                GoogleClientId = config["Google:ClientId"] is { Length: > 0 } id ? id : null,
             });
         });
 

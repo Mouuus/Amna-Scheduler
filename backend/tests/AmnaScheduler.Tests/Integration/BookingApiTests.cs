@@ -7,9 +7,13 @@ using Microsoft.EntityFrameworkCore;
 namespace AmnaScheduler.Tests.Integration;
 
 [Trait("Category", "Integration")]
-public class BookingApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
+public class BookingApiTests(ApiFactory factory) : IClassFixture<ApiFactory>, IAsyncLifetime
 {
-    private readonly HttpClient _http = factory.CreateClient();
+    // Each test runs as its own freshly signed-in client account.
+    private HttpClient _http = null!;
+
+    public async Task InitializeAsync() => _http = await factory.SignedInClientAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
 
     private record SlotItem(TimeOnly LocalStart, DateTime StartUtc, DateTime EndUtc);
     private record SlotDay(DateOnly Date, List<SlotItem> Slots);
@@ -22,7 +26,7 @@ public class BookingApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     private static string NewPhone() => $"0101{Interlocked.Increment(ref _phoneCounter):D7}";
 
     private static CreateBookingRequest Request(DateTime startUtc, string? phone = null, int slotCount = 1) =>
-        new(startUtc, "Test Client", phone ?? NewPhone(), "client@example.test", "First session", "ar", Consent: true, slotCount);
+        new(startUtc, "Test Client", phone ?? NewPhone(), "First session", "ar", Consent: true, slotCount);
 
     private async Task<PublicBookingDto> BookAsync(DateTime startUtc, string? phone = null, int slotCount = 1)
     {
@@ -73,8 +77,9 @@ public class BookingApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     public async Task Concurrent_requests_for_one_slot_produce_exactly_one_booking()
     {
         var start = CairoUtc(4, 11);
-        var responses = await Task.WhenAll(Enumerable.Range(0, 10).Select(i =>
-            factory.CreateClient().PostAsJsonAsync("/api/bookings", Request(start, $"0101234{i:D4}"))));
+        var clients = await Task.WhenAll(Enumerable.Range(0, 10).Select(_ => factory.SignedInClientAsync()));
+        var responses = await Task.WhenAll(clients.Select((http, i) =>
+            http.PostAsJsonAsync("/api/bookings", Request(start, $"0101234{i:D4}"))));
 
         Assert.Single(responses, r => r.StatusCode == HttpStatusCode.Created);
         Assert.All(responses.Where(r => r.StatusCode != HttpStatusCode.Created),
@@ -243,7 +248,7 @@ public class BookingApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
     {
         var phone = NewPhone();
         var responses = await Task.WhenAll(new[] { 19, 20, 21, 22, 23 }.Select(day =>
-            factory.CreateClient().PostAsJsonAsync("/api/bookings", Request(CairoUtc(day, 12), phone))));
+            _http.PostAsJsonAsync("/api/bookings", Request(CairoUtc(day, 12), phone))));
 
         Assert.Equal(2, responses.Count(r => r.StatusCode == HttpStatusCode.Created));
         Assert.Equal(3, responses.Count(r => r.StatusCode == HttpStatusCode.Conflict));

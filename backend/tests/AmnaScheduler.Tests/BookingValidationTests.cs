@@ -32,18 +32,18 @@ public class BookingValidationTests
     [Fact]
     public void Requires_name_phone_and_consent()
     {
-        var errors = BookingValidation.Validate(new CreateBookingRequest(DateTime.UtcNow, " ", "123", null, null, null, false));
+        var errors = BookingValidation.Validate(new CreateBookingRequest(DateTime.UtcNow, " ", "123", null, null, false));
         Assert.Contains("fullName", errors.Keys);
         Assert.Contains("phone", errors.Keys);
         Assert.Contains("consent", errors.Keys);
     }
 
     [Fact]
-    public void Email_is_optional_but_must_be_valid_when_given()
+    public void Valid_request_has_no_errors()
     {
-        var ok = new CreateBookingRequest(DateTime.UtcNow, "Mona", "01012345678", null, null, "en", true);
+        var ok = new CreateBookingRequest(DateTime.UtcNow, "Mona", "01012345678", null, "en", true);
         Assert.Empty(BookingValidation.Validate(ok));
-        Assert.Contains("email", BookingValidation.Validate(ok with { Email = "not-an-email" }).Keys);
+        Assert.Contains("slotCount", BookingValidation.Validate(ok with { SlotCount = 3 }).Keys);
     }
 
     [Fact]

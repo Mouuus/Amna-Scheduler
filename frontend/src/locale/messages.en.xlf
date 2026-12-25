@@ -6,6 +6,18 @@
         <source>مركز السلام والدعم النفسي</source>
         <target>Salam Center for Psychological Support</target>
       </trans-unit>
+      <trans-unit id="navMyBookings" datatype="html">
+        <source>حجوزاتي</source>
+        <target>My bookings</target>
+      </trans-unit>
+      <trans-unit id="navLogout" datatype="html">
+        <source>خروج</source>
+        <target>Sign out</target>
+      </trans-unit>
+      <trans-unit id="navLogin" datatype="html">
+        <source>دخول</source>
+        <target>Sign in</target>
+      </trans-unit>
       <trans-unit id="switchLanguage" datatype="html">
         <source>English</source>
         <target>العربية</target>
@@ -42,6 +54,42 @@
         <source>من فضلك راجع البيانات المدخلة.</source>
         <target>Please check the details you entered.</target>
       </trans-unit>
+      <trans-unit id="errUnauthorized" datatype="html">
+        <source>انتهت جلسة الدخول. من فضلك سجّل الدخول مرة أخرى.</source>
+        <target>Your session has ended. Please sign in again.</target>
+      </trans-unit>
+      <trans-unit id="errForbidden" datatype="html">
+        <source>هذا الحساب لا يمكنه القيام بهذا الإجراء.</source>
+        <target>This account cannot do that.</target>
+      </trans-unit>
+      <trans-unit id="errEmailTaken" datatype="html">
+        <source>يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول أو استعد كلمة المرور.</source>
+        <target>An account with this email already exists. Sign in or reset your password.</target>
+      </trans-unit>
+      <trans-unit id="errWeakPassword" datatype="html">
+        <source>كلمة المرور يجب أن تكون 8 أحرف على الأقل وتحتوي على رقم.</source>
+        <target>Password must be at least 8 characters and include a number.</target>
+      </trans-unit>
+      <trans-unit id="errInvalidCredentials" datatype="html">
+        <source>البريد الإلكتروني أو كلمة المرور غير صحيحة.</source>
+        <target>Email or password is incorrect.</target>
+      </trans-unit>
+      <trans-unit id="errLockedOut" datatype="html">
+        <source>محاولات خاطئة كثيرة. تم إيقاف الدخول مؤقتًا لمدة 15 دقيقة.</source>
+        <target>Too many failed attempts. Sign-in is paused for 15 minutes.</target>
+      </trans-unit>
+      <trans-unit id="errEmailNotConfirmed" datatype="html">
+        <source>من فضلك أكّد بريدك الإلكتروني أولًا من الرابط الذي أرسلناه إليك.</source>
+        <target>Please confirm your email first using the link we sent you.</target>
+      </trans-unit>
+      <trans-unit id="errGoogle" datatype="html">
+        <source>تعذّر تسجيل الدخول بحساب جوجل. حاول مرة أخرى.</source>
+        <target>Google sign-in failed. Please try again.</target>
+      </trans-unit>
+      <trans-unit id="errInvalidLink" datatype="html">
+        <source>هذا الرابط غير صالح أو انتهت صلاحيته.</source>
+        <target>This link is invalid or has expired.</target>
+      </trans-unit>
       <trans-unit id="errRateLimited" datatype="html">
         <source>محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.</source>
         <target>Too many attempts. Please wait a minute and try again.</target>
@@ -49,6 +97,166 @@
       <trans-unit id="errNetwork" datatype="html">
         <source>حدث خطأ في الاتصال. حاول مرة أخرى.</source>
         <target>Connection problem. Please try again.</target>
+      </trans-unit>
+      <trans-unit id="confirmTitle" datatype="html">
+        <source>تأكيد البريد الإلكتروني</source>
+        <target>Confirm your email</target>
+      </trans-unit>
+      <trans-unit id="loading" datatype="html">
+        <source>جارٍ التحميل…</source>
+        <target>Loading…</target>
+      </trans-unit>
+      <trans-unit id="confirmDone" datatype="html">
+        <source>تم تأكيد بريدك وتفعيل حسابك. أهلًا بك!</source>
+        <target>Your email is confirmed and your account is active. Welcome!</target>
+      </trans-unit>
+      <trans-unit id="homeCta" datatype="html">
+        <source>احجز جلسة</source>
+        <target>Book a session</target>
+      </trans-unit>
+      <trans-unit id="registerToLogin" datatype="html">
+        <source>الذهاب إلى تسجيل الدخول</source>
+        <target>Go to sign in</target>
+      </trans-unit>
+      <trans-unit id="forgotTitle" datatype="html">
+        <source>استعادة كلمة المرور</source>
+        <target>Reset your password</target>
+      </trans-unit>
+      <trans-unit id="forgotSent" datatype="html">
+        <source>إذا كان هذا البريد مسجلًا لدينا فستصلك رسالة بها رابط لتعيين كلمة مرور جديدة.</source>
+        <target>If this email is registered with us, you’ll receive a link to set a new password.</target>
+      </trans-unit>
+      <trans-unit id="forgotHint" datatype="html">
+        <source>اكتب بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.</source>
+        <target>Enter your email and we’ll send you a link to set a new password.</target>
+      </trans-unit>
+      <trans-unit id="fieldEmailRequired" datatype="html">
+        <source>البريد الإلكتروني</source>
+        <target>Email</target>
+      </trans-unit>
+      <trans-unit id="fieldEmailError" datatype="html">
+        <source>البريد الإلكتروني غير صحيح.</source>
+        <target>Email address is not valid.</target>
+      </trans-unit>
+      <trans-unit id="forgotSubmit" datatype="html">
+        <source>إرسال الرابط</source>
+        <target>Send link</target>
+      </trans-unit>
+      <trans-unit id="authOr" datatype="html">
+        <source>أو</source>
+        <target>or</target>
+      </trans-unit>
+      <trans-unit id="loginTitle" datatype="html">
+        <source>تسجيل الدخول</source>
+        <target>Sign in</target>
+      </trans-unit>
+      <trans-unit id="loginHint" datatype="html">
+        <source>سجّل الدخول لحجز جلستك ومتابعة حجوزاتك.</source>
+        <target>Sign in to book your session and follow your bookings.</target>
+      </trans-unit>
+      <trans-unit id="loginResend" datatype="html">
+        <source>إعادة إرسال رابط التأكيد</source>
+        <target>Resend confirmation link</target>
+      </trans-unit>
+      <trans-unit id="loginResent" datatype="html">
+        <source>أرسلنا رابط التأكيد مرة أخرى. تحقق من بريدك.</source>
+        <target>We sent the confirmation link again. Check your inbox.</target>
+      </trans-unit>
+      <trans-unit id="fieldPassword" datatype="html">
+        <source>كلمة المرور</source>
+        <target>Password</target>
+      </trans-unit>
+      <trans-unit id="fieldPasswordRequired" datatype="html">
+        <source>اكتب كلمة المرور.</source>
+        <target>Enter your password.</target>
+      </trans-unit>
+      <trans-unit id="loginSubmit" datatype="html">
+        <source>دخول</source>
+        <target>Sign in</target>
+      </trans-unit>
+      <trans-unit id="loginForgot" datatype="html">
+        <source>نسيت كلمة المرور؟</source>
+        <target>Forgot your password?</target>
+      </trans-unit>
+      <trans-unit id="loginNoAccount" datatype="html">
+        <source>ليس لديك حساب؟</source>
+        <target>No account yet?</target>
+      </trans-unit>
+      <trans-unit id="loginRegisterLink" datatype="html">
+        <source>أنشئ حسابًا</source>
+        <target>Create one</target>
+      </trans-unit>
+      <trans-unit id="registerCheckTitle" datatype="html">
+        <source>تحقق من بريدك</source>
+        <target>Check your email</target>
+      </trans-unit>
+      <trans-unit id="registerCheckBody" datatype="html">
+        <source>أرسلنا رابط تأكيد إلى <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;ltr&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ email }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. افتح الرابط لتفعيل حسابك ثم سجّل الدخول.</source>
+        <target>We sent a confirmation link to <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong class=&quot;ltr&quot;&gt;"/><x id="INTERPOLATION" equiv-text="{{ email }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. Open it to activate your account, then sign in.</target>
+      </trans-unit>
+      <trans-unit id="registerCheckSpam" datatype="html">
+        <source>لم تجد الرسالة؟ تحقق من مجلد الرسائل غير المرغوب فيها (Spam).</source>
+        <target>Can’t find it? Check your spam folder.</target>
+      </trans-unit>
+      <trans-unit id="registerTitle" datatype="html">
+        <source>إنشاء حساب</source>
+        <target>Create an account</target>
+      </trans-unit>
+      <trans-unit id="registerHint" datatype="html">
+        <source>أنشئ حسابًا لتحجز جلساتك وتتابعها بسهولة.</source>
+        <target>Create an account to book and follow your sessions easily.</target>
+      </trans-unit>
+      <trans-unit id="fieldName" datatype="html">
+        <source>الاسم</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="fieldNameError" datatype="html">
+        <source>من فضلك اكتب اسمك.</source>
+        <target>Please enter your name.</target>
+      </trans-unit>
+      <trans-unit id="fieldPhone" datatype="html">
+        <source>رقم الموبايل</source>
+        <target>Mobile number</target>
+      </trans-unit>
+      <trans-unit id="fieldPhoneError" datatype="html">
+        <source>اكتب رقم موبايل مصري صحيح مثل 01012345678.</source>
+        <target>Enter a valid Egyptian mobile number like 01012345678.</target>
+      </trans-unit>
+      <trans-unit id="fieldPasswordHint" datatype="html">
+        <source>8 أحرف على الأقل، منها رقم واحد على الأقل.</source>
+        <target>At least 8 characters, including a number.</target>
+      </trans-unit>
+      <trans-unit id="registerSubmit" datatype="html">
+        <source>إنشاء الحساب</source>
+        <target>Create account</target>
+      </trans-unit>
+      <trans-unit id="registerHaveAccount" datatype="html">
+        <source>لديك حساب بالفعل؟</source>
+        <target>Already have an account?</target>
+      </trans-unit>
+      <trans-unit id="registerLoginLink" datatype="html">
+        <source>سجّل الدخول</source>
+        <target>Sign in</target>
+      </trans-unit>
+      <trans-unit id="resetTitle" datatype="html">
+        <source>تعيين كلمة مرور جديدة</source>
+        <target>Set a new password</target>
+      </trans-unit>
+      <trans-unit id="resetDone" datatype="html">
+        <source>تم تغيير كلمة المرور. يمكنك الآن تسجيل الدخول.</source>
+        <target>Your password has been changed. You can sign in now.</target>
+      </trans-unit>
+      <trans-unit id="resetNewPassword" datatype="html">
+        <source>كلمة المرور الجديدة</source>
+        <target>New password</target>
+      </trans-unit>
+      <trans-unit id="resetSubmit" datatype="html">
+        <source>حفظ كلمة المرور</source>
+        <target>Save password</target>
+      </trans-unit>
+      <trans-unit id="resetRequestNew" datatype="html">
+        <source>طلب رابط جديد</source>
+        <target>Request a new link</target>
       </trans-unit>
       <trans-unit id="bookRescheduleTitle" datatype="html">
         <source>اختر موعدًا جديدًا</source>
@@ -65,10 +273,6 @@
       <trans-unit id="bookHint" datatype="html">
         <source>جلسة هاتفية مدتها ساعة. المواعيد بتوقيت القاهرة.</source>
         <target>A one-hour phone session. Times are in Cairo time.</target>
-      </trans-unit>
-      <trans-unit id="loading" datatype="html">
-        <source>جارٍ التحميل…</source>
-        <target>Loading…</target>
       </trans-unit>
       <trans-unit id="bookNoSlots" datatype="html">
         <source>لا توجد مواعيد متاحة حاليًا. من فضلك حاول لاحقًا.</source>
@@ -97,34 +301,6 @@
       <trans-unit id="bookPriceLine" datatype="html">
         <source>سعر الجلسة <x id="INTERPOLATION" equiv-text="{{ totalPrice() }}"/> جنيه، تُدفع عبر فودافون كاش.</source>
         <target>The session costs <x id="INTERPOLATION" equiv-text="{{ totalPrice() }}"/> EGP, paid via Vodafone Cash.</target>
-      </trans-unit>
-      <trans-unit id="fieldName" datatype="html">
-        <source>الاسم</source>
-        <target>Name</target>
-      </trans-unit>
-      <trans-unit id="fieldNameError" datatype="html">
-        <source>من فضلك اكتب اسمك.</source>
-        <target>Please enter your name.</target>
-      </trans-unit>
-      <trans-unit id="fieldPhone" datatype="html">
-        <source>رقم الموبايل</source>
-        <target>Mobile number</target>
-      </trans-unit>
-      <trans-unit id="fieldPhoneError" datatype="html">
-        <source>اكتب رقم موبايل مصري صحيح مثل 01012345678.</source>
-        <target>Enter a valid Egyptian mobile number like 01012345678.</target>
-      </trans-unit>
-      <trans-unit id="fieldEmail" datatype="html">
-        <source>البريد الإلكتروني (اختياري)</source>
-        <target>Email (optional)</target>
-      </trans-unit>
-      <trans-unit id="fieldEmailHint" datatype="html">
-        <source>لإرسال تأكيد الحجز وتذكير قبل الجلسة.</source>
-        <target>For your booking confirmation and a reminder before the session.</target>
-      </trans-unit>
-      <trans-unit id="fieldEmailError" datatype="html">
-        <source>البريد الإلكتروني غير صحيح.</source>
-        <target>Email address is not valid.</target>
       </trans-unit>
       <trans-unit id="fieldNote" datatype="html">
         <source>ملاحظة (اختياري)</source>
@@ -161,10 +337,6 @@
       <trans-unit id="homeSubtitle" datatype="html">
         <source>جلسات دعم وتوجيه عبر الهاتف، مدة الجلسة ساعة واحدة.</source>
         <target>Support and coaching sessions by phone. Each session is one hour.</target>
-      </trans-unit>
-      <trans-unit id="homeCta" datatype="html">
-        <source>احجز جلسة</source>
-        <target>Book a session</target>
       </trans-unit>
       <trans-unit id="homeStep1" datatype="html">
         <source>اختر اليوم والساعة المناسبة لك.</source>
@@ -267,8 +439,8 @@
         <target>Save this link</target>
       </trans-unit>
       <trans-unit id="manageLinkText" datatype="html">
-        <source>من خلال هذا الرابط يمكنك مراجعة حجزك أو تغييره أو إلغاؤه.</source>
-        <target>Use this link to view, change or cancel your booking.</target>
+        <source>تجد حجزك دائمًا في صفحة «حجوزاتي»، ويمكنك أيضًا فتح هذا الرابط بعد تسجيل الدخول لمراجعته أو تغييره أو إلغائه.</source>
+        <target>You can always find this booking under “My bookings”. You can also open this link after signing in to review, change or cancel it.</target>
       </trans-unit>
       <trans-unit id="copyLink" datatype="html">
         <source>نسخ الرابط</source>
@@ -305,6 +477,34 @@
       <trans-unit id="calendarDescription" datatype="html">
         <source>اتصل على <x id="CALL_NUMBER" equiv-text="b.callNumber"/> في موعد الجلسة.</source>
         <target>Call <x id="CALL_NUMBER" equiv-text="b.callNumber"/> at your session time.</target>
+      </trans-unit>
+      <trans-unit id="myTitle" datatype="html">
+        <source>حجوزاتي</source>
+        <target>My bookings</target>
+      </trans-unit>
+      <trans-unit id="myGreeting" datatype="html">
+        <source>أهلًا <x id="INTERPOLATION" equiv-text="{{ me.fullName }}"/></source>
+        <target>Hello <x id="INTERPOLATION" equiv-text="{{ me.fullName }}"/></target>
+      </trans-unit>
+      <trans-unit id="myEmpty" datatype="html">
+        <source>لا توجد لديك حجوزات بعد.</source>
+        <target>You have no bookings yet.</target>
+      </trans-unit>
+      <trans-unit id="myUpcoming" datatype="html">
+        <source>القادمة</source>
+        <target>Upcoming</target>
+      </trans-unit>
+      <trans-unit id="myPast" datatype="html">
+        <source>السابقة والملغاة</source>
+        <target>Past and cancelled</target>
+      </trans-unit>
+      <trans-unit id="payPaid" datatype="html">
+        <source>مدفوع</source>
+        <target>Paid</target>
+      </trans-unit>
+      <trans-unit id="payUnpaid" datatype="html">
+        <source>بانتظار الدفع</source>
+        <target>Awaiting payment</target>
       </trans-unit>
     </body>
   </file>

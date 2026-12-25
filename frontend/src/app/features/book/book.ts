@@ -3,6 +3,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { forkJoin, map, of, switchMap, tap } from 'rxjs';
 import { Api, PublicInfo, Slot, SlotDay, apiErrorCode } from '../../core/api';
+import { AuthService } from '../../core/auth';
 import { addDays, formatDay, formatDayShort, formatPrice, formatTime, todayInCairo } from '../../core/format';
 import { toAppLocale } from '../../core/locale';
 import { errorMessage } from '../../core/messages';
@@ -18,6 +19,7 @@ import { toggleSlot, validStarts } from '../../core/selection';
 export class Book {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
   protected readonly locale = toAppLocale(inject(LOCALE_ID));
 
   /** Manage token from ?reschedule=…, when moving an existing booking. */
@@ -56,7 +58,6 @@ export class Book {
   protected readonly form = inject(NonNullableFormBuilder).group({
     fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(200)]],
     phone: ['', [Validators.required, egyptianMobileValidator]],
-    email: ['', [Validators.email, Validators.maxLength(200)]],
     note: ['', [Validators.maxLength(1000)]],
     consent: [false, [Validators.requiredTrue]],
   });
@@ -67,6 +68,10 @@ export class Book {
   protected readonly isSelected = (slot: Slot) => this.selectedSlots().some(s => s.startUtc === slot.startUtc);
 
   constructor() {
+    // Prefill from the account; the phone may be empty for Google sign-ups.
+    const me = this.auth.me();
+    if (me) this.form.patchValue({ fullName: me.fullName, phone: me.phone });
+
     // Reload whenever ?reschedule changes, since the same page instance can be reused.
     effect(() => {
       this.reschedule();
@@ -138,7 +143,6 @@ export class Book {
       slotCount: picked.length,
       fullName: v.fullName.trim(),
       phone: normalizePhone(v.phone),
-      email: v.email.trim() || null,
       note: v.note.trim() || null,
       language: this.locale,
       consent: v.consent,
@@ -158,6 +162,12 @@ export class Book {
 
   private handleError(err: unknown): void {
     const code = apiErrorCode(err);
+    if (code === 'unauthorized') {
+      // Session ended (e.g. signed out in another tab): sign in again and come back here.
+      this.auth.sessionExpired();
+      this.router.navigate(['/login'], { queryParams: { returnUrl: this.router.url } });
+      return;
+    }
     this.error.set(errorMessage(code));
     this.submitting.set(false);
     if (code === 'slot_unavailable') {
