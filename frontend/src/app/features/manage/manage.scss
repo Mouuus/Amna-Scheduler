@@ -1,0 +1,85 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  h2 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+.when h1 {
+  margin: 8px 0 4px;
+  font-size: 1.35rem;
+  color: var(--brand);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge-off {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cash-number {
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.link {
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.reference {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.ltr-input {
+  direction: ltr;
+  text-align: start;
+}
+
+.saved {
+  margin-inline-start: 12px;
+  color: var(--success);
+}
+
+.paid {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

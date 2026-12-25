@@ -1,3 +1,4 @@
+using AmnaScheduler.Api.Bookings;
 using AmnaScheduler.Api.Data;
 using AmnaScheduler.Api.Scheduling;
 using Microsoft.EntityFrameworkCore;
@@ -26,6 +27,8 @@ public static class PublicEndpoints
                 s.WhatsAppNumber,
                 s.CancellationCutoffHours,
                 s.MaxDaysAhead,
+                s.MaxUpcomingSlotsPerClient,
+                MaxSlotsPerBooking = Math.Min(BookingValidation.MaxSlotsPerBooking, s.MaxUpcomingSlotsPerClient),
                 s.TimeZone,
             });
         });

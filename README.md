@@ -41,12 +41,23 @@ cd frontend && npx ng test --watch=false
 - `GET /api/health`
 - `GET /api/public/info`: price, call number, Vodafone Cash number
 - `GET /api/slots?from=2027-01-03&to=2027-01-10`: available slots grouped by Cairo date
+- `POST /api/bookings`: book a slot (instantly confirmed, returns the manage token)
+- `GET /api/bookings/manage/{token}`, `POST …/cancel`, `POST …/reschedule`, `POST …/payment-reference`
+
+Backend tests marked `Category=Integration` need the Docker database running. To run only
+the unit tests: `dotnet test --filter Category!=Integration`.
 
 ## Translations
 
-UI text is written in Arabic in the templates with `i18n="@@id"`. English lives in
-`frontend/src/locale/messages.en.xlf`. After adding text, run `npx ng extract-i18n`
-and copy the new units into the English file.
+UI text is written in Arabic in the templates with `i18n="@@id"` (or `$localize` in code).
+English text lives in `frontend/src/locale/en.json`. After adding or changing text:
+
+```bash
+cd frontend && npm run i18n
+```
+
+This extracts the Arabic source, builds `messages.en.xlf` from `en.json`, and fails if
+an English text or placeholder (`{$INTERPOLATION}` etc.) is missing.
 
 Production builds output `dist/frontend/browser/ar` and `dist/frontend/browser/en`.
 The web server should redirect `/` to `/ar/`.
@@ -68,7 +79,7 @@ makes double booking impossible at the database level.
 
 - [x] Phase 0: scaffolding, database model, i18n/RTL shell
 - [x] Phase 1: availability engine + tests
-- [ ] Phase 2: public booking flow
+- [x] Phase 2: public booking flow (book, confirm, pay instructions, reschedule, cancel)
 - [ ] Phase 3: admin portal
 - [ ] Phase 4: email + reminders
 - [ ] Phase 5: polish and deployment

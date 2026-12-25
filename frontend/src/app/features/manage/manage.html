@@ -1,0 +1,102 @@
+@if (error(); as message) {
+  <div class="alert alert-error" role="alert">{{ message }}</div>
+}
+
+@if (loading()) {
+  <p class="muted" i18n="@@loading">جارٍ التحميل…</p>
+} @else if (booking(); as b) {
+  @if (b.status === 'Confirmed' && new()) {
+    <div class="alert alert-success" role="status">
+      <strong i18n="@@manageBookedTitle">تم تأكيد حجزك!</strong>
+    </div>
+  }
+  @if (b.status === 'Confirmed' && moved()) {
+    <div class="alert alert-success" role="status" i18n="@@manageMoved">تم تغيير موعد حجزك.</div>
+  }
+
+  <section class="card when">
+    <div class="status">
+      @switch (b.status) {
+        @case ('Confirmed') { <span class="badge badge-ok" i18n="@@statusConfirmed">مؤكد</span> }
+        @case ('Cancelled') { <span class="badge badge-off" i18n="@@statusCancelled">ملغي</span> }
+        @case ('Completed') { <span class="badge badge-ok" i18n="@@statusCompleted">تمت</span> }
+        @case ('NoShow') { <span class="badge badge-off" i18n="@@statusNoShow">لم يتم الاتصال</span> }
+      }
+    </div>
+    <h1>{{ when() }}</h1>
+    @if (b.slotCount > 1) {
+      <p class="muted" i18n="@@manageSessionLineTwo">جلسة هاتفية لمدة ساعتين · بتوقيت القاهرة · باسم {{ b.fullName }}</p>
+    } @else {
+      <p class="muted" i18n="@@manageSessionLine">جلسة هاتفية لمدة ساعة · بتوقيت القاهرة · باسم {{ b.fullName }}</p>
+    }
+  </section>
+
+  @if (b.status === 'Cancelled') {
+    <section class="card">
+      <p i18n="@@manageCancelledText">تم إلغاء هذا الحجز.</p>
+      <a class="btn btn-primary" routerLink="/book" i18n="@@manageBookAgain">احجز موعدًا جديدًا</a>
+    </section>
+  } @else if (b.status === 'Confirmed') {
+    <section class="card">
+      <h2 i18n="@@manageHowTitle">في موعد الجلسة</h2>
+      <p i18n="@@manageHowText">اتصل بنا على الرقم <strong class="ltr">{{ b.callNumber }}</strong> في الموعد المحدد.</p>
+      <a class="btn btn-primary" [href]="callHref()" i18n="@@manageCallButton">اتصال</a>
+    </section>
+
+    <section class="card">
+      <h2 i18n="@@managePaymentTitle">الدفع</h2>
+      @if (b.paymentStatus === 'Paid') {
+        <p class="paid" i18n="@@managePaid">تم استلام الدفع. شكرًا لك!</p>
+      } @else {
+        <p i18n="@@managePaymentText">من فضلك حوّل <strong>{{ price() }} جنيه</strong> على فودافون كاش إلى الرقم:</p>
+        <div class="copy-row">
+          <strong class="ltr cash-number">{{ b.vodafoneCashNumber }}</strong>
+          <button type="button" class="btn" (click)="copy(b.vodafoneCashNumber, 'cash')">
+            @if (copied() === 'cash') {
+              <ng-container i18n="@@copied">تم النسخ</ng-container>
+            } @else {
+              <ng-container i18n="@@copy">نسخ</ng-container>
+            }
+          </button>
+        </div>
+
+        <form class="reference" [formGroup]="referenceForm" (ngSubmit)="saveReference()">
+          <div class="field">
+            <label for="reference" i18n="@@manageReferenceLabel">بعد التحويل: الرقم الذي حوّلت منه أو رقم العملية (اختياري)</label>
+            <input id="reference" class="ltr-input" formControlName="reference" inputmode="numeric" />
+          </div>
+          <button type="submit" class="btn" [disabled]="busy()" i18n="@@manageReferenceSave">إرسال</button>
+          @if (referenceSaved()) {
+            <span class="saved" role="status" i18n="@@manageReferenceSaved">تم الحفظ، سنراجع التحويل.</span>
+          }
+        </form>
+      }
+    </section>
+
+    <section class="card">
+      <h2 i18n="@@manageLinkTitle">احفظ هذا الرابط</h2>
+      <p class="muted" i18n="@@manageLinkText">من خلال هذا الرابط يمكنك مراجعة حجزك أو تغييره أو إلغاؤه.</p>
+      <div class="copy-row">
+        <span class="ltr link">{{ manageUrl() }}</span>
+        <button type="button" class="btn" (click)="copy(manageUrl(), 'link')">
+          @if (copied() === 'link') {
+            <ng-container i18n="@@copied">تم النسخ</ng-container>
+          } @else {
+            <ng-container i18n="@@copyLink">نسخ الرابط</ng-container>
+          }
+        </button>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button type="button" class="btn" (click)="addToCalendar()" i18n="@@manageAddCalendar">إضافة إلى التقويم</button>
+      @if (whatsAppHref(); as href) {
+        <a class="btn" [href]="href" target="_blank" rel="noopener" i18n="@@manageWhatsApp">راسلنا على واتساب</a>
+      }
+      @if (b.canCancel) {
+        <a class="btn" routerLink="/book" [queryParams]="{ reschedule: b.manageToken }" i18n="@@manageReschedule">تغيير الموعد</a>
+        <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="cancel()" i18n="@@manageCancel">إلغاء الحجز</button>
+      }
+    </section>
+  }
+}

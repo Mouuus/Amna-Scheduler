@@ -131,6 +131,9 @@ namespace AmnaScheduler.Api.Data.Migrations
                     b.Property<DateTime?>("ReminderSentAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("SlotCount")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("StartUtc")
                         .HasColumnType("timestamp with time zone");
 
@@ -205,6 +208,9 @@ namespace AmnaScheduler.Api.Data.Migrations
                     b.Property<int>("MaxDaysAhead")
                         .HasColumnType("integer");
 
+                    b.Property<int>("MaxUpcomingSlotsPerClient")
+                        .HasColumnType("integer");
+
                     b.Property<int>("MinNoticeHours")
                         .HasColumnType("integer");
 
@@ -248,6 +254,7 @@ namespace AmnaScheduler.Api.Data.Migrations
                             CallNumber = "01006401392",
                             CancellationCutoffHours = 0,
                             MaxDaysAhead = 30,
+                            MaxUpcomingSlotsPerClient = 2,
                             MinNoticeHours = 12,
                             ReminderHoursBefore = 24,
                             SessionMinutes = 60,

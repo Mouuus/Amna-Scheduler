@@ -21,6 +21,9 @@ public class Settings
     public int MaxDaysAhead { get; set; } = 30;
     public int CancellationCutoffHours { get; set; }
     public int ReminderHoursBefore { get; set; } = 24;
+
+    /// <summary>Most upcoming session slots one client (by phone) may hold at once.</summary>
+    public int MaxUpcomingSlotsPerClient { get; set; } = 2;
     public decimal SessionPriceEgp { get; set; } = 250;
     public string VodafoneCashNumber { get; set; } = "";
     public string CallNumber { get; set; } = "";
@@ -94,6 +97,9 @@ public class Booking
     public Client? Client { get; set; }
     public DateTime StartUtc { get; set; }
     public DateTime EndUtc { get; set; }
+
+    /// <summary>Number of back-to-back slots this booking covers (1 or 2).</summary>
+    public int SlotCount { get; set; } = 1;
     public BookingStatus Status { get; set; }
     public PaymentStatus PaymentStatus { get; set; }
     public string? PaymentReference { get; set; }

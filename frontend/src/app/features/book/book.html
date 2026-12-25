@@ -1,0 +1,133 @@
+@if (reschedule()) {
+  <h1 i18n="@@bookRescheduleTitle">اختر موعدًا جديدًا</h1>
+  <p class="muted" i18n="@@bookRescheduleHint">سيتم نقل حجزك إلى الموعد الذي تختاره.</p>
+} @else {
+  <h1 i18n="@@bookTitle">اختر موعد جلستك</h1>
+  <p class="muted" i18n="@@bookHint">جلسة هاتفية مدتها ساعة. المواعيد بتوقيت القاهرة.</p>
+}
+
+@if (error(); as message) {
+  <div class="alert alert-error" role="alert">{{ message }}</div>
+}
+
+@if (loading()) {
+  <p class="muted" i18n="@@loading">جارٍ التحميل…</p>
+} @else if (visibleDays().length === 0) {
+  <div class="card empty">
+    <p i18n="@@bookNoSlots">لا توجد مواعيد متاحة حاليًا. من فضلك حاول لاحقًا.</p>
+  </div>
+} @else {
+  <section aria-labelledby="pick-day">
+    <h2 id="pick-day" i18n="@@bookPickDay">اليوم</h2>
+    <div class="day-strip" role="listbox" i18n-aria-label="@@bookPickDay" aria-label="اليوم">
+      @for (day of visibleDays(); track day.date) {
+        @let label = dayLabel(day.date);
+        <button
+          type="button"
+          role="option"
+          class="day"
+          [class.selected]="day.date === selectedDate()"
+          [attr.aria-selected]="day.date === selectedDate()"
+          (click)="pickDate(day.date)">
+          <span class="weekday">{{ label.weekday }}</span>
+          <span class="day-no">{{ label.day }}</span>
+          <span class="month">{{ label.month }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (selectedDay(); as day) {
+    <section aria-labelledby="pick-time">
+      <h2 id="pick-time">{{ formatDay(day.date) }}</h2>
+      @if (reschedule()) {
+        @if (rescheduleSlotCount() > 1) {
+          <p class="muted pick-hint" i18n="@@bookRescheduleTwoHours">حجزك مدته ساعتان، لذلك تظهر فقط المواعيد التي يتوفر بعدها ساعتان متتاليتان.</p>
+        }
+      } @else if (maxPick() > 1) {
+        <p class="muted pick-hint" i18n="@@bookPickHint">يمكنك اختيار ساعة واحدة أو ساعتين متتاليتين.</p>
+      }
+      <div class="times">
+        @for (slot of visibleSlots(); track slot.startUtc) {
+          <button
+            type="button"
+            class="time"
+            [class.selected]="isSelected(slot)"
+            [attr.aria-pressed]="isSelected(slot)"
+            [disabled]="submitting()"
+            (click)="pickSlot(slot)">
+            {{ formatTime(slot.localStart) }}
+          </button>
+        }
+      </div>
+    </section>
+  }
+
+  @if (selectedSlots().length > 0) {
+    <section id="details" class="card details" aria-labelledby="details-title">
+      <h2 id="details-title" i18n="@@bookDetailsTitle">بياناتك</h2>
+      <p class="summary">
+        <strong>{{ formatDay(selectedDay()!.date) }} · {{ formatTime(selectedSlots()[0].localStart) }} – {{ formatTime(selectionEnd()!) }}</strong>
+        <br />
+        @if (selectedSlots().length > 1) {
+          <span class="muted" i18n="@@bookPriceLineTwo">جلستان متتاليتان (ساعتان). الإجمالي {{ totalPrice() }} جنيه، يُدفع عبر فودافون كاش.</span>
+        } @else {
+          <span class="muted" i18n="@@bookPriceLine">سعر الجلسة {{ totalPrice() }} جنيه، تُدفع عبر فودافون كاش.</span>
+        }
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="fullName" i18n="@@fieldName">الاسم</label>
+          <input id="fullName" formControlName="fullName" autocomplete="name" />
+          @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+            <span class="error" i18n="@@fieldNameError">من فضلك اكتب اسمك.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="phone" i18n="@@fieldPhone">رقم الموبايل</label>
+          <input id="phone" class="ltr-input" formControlName="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" />
+          @if (form.controls.phone.touched && form.controls.phone.invalid) {
+            <span class="error" i18n="@@fieldPhoneError">اكتب رقم موبايل مصري صحيح مثل 01012345678.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="email" i18n="@@fieldEmail">البريد الإلكتروني (اختياري)</label>
+          <input id="email" class="ltr-input" formControlName="email" type="email" autocomplete="email" />
+          <span class="hint" i18n="@@fieldEmailHint">لإرسال تأكيد الحجز وتذكير قبل الجلسة.</span>
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <span class="error" i18n="@@fieldEmailError">البريد الإلكتروني غير صحيح.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="note" i18n="@@fieldNote">ملاحظة (اختياري)</label>
+          <textarea id="note" formControlName="note" rows="3"></textarea>
+          <span class="hint" i18n="@@fieldNoteHint">لا تكتب تفاصيل خاصة هنا، يمكنك الحديث عنها في الجلسة.</span>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" formControlName="consent" />
+          <span i18n="@@fieldConsent">أوافق على حفظ بياناتي لغرض إدارة الحجز فقط، وأفهم أن الجلسة دعم وتوجيه وليست علاجًا طبيًا.</span>
+        </label>
+        @if (form.controls.consent.touched && form.controls.consent.invalid) {
+          <p class="error-text" i18n="@@fieldConsentError">الموافقة مطلوبة لإتمام الحجز.</p>
+        }
+
+        <button type="submit" class="btn btn-primary btn-lg submit" [disabled]="submitting()">
+          @if (submitting()) {
+            <ng-container i18n="@@bookSubmitting">جارٍ الحجز…</ng-container>
+          } @else {
+            <ng-container i18n="@@bookSubmit">تأكيد الحجز</ng-container>
+          }
+        </button>
+      </form>
+    </section>
+  }
+}
+
+@if (reschedule(); as token) {
+  <p class="back"><a [routerLink]="['/booking', token]" i18n="@@bookBackToBooking">الرجوع إلى حجزي</a></p>
+}

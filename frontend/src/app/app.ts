@@ -18,6 +18,7 @@ export class App {
     const html = this.document.documentElement;
     html.lang = this.locale;
     html.dir = directionFor(this.locale);
+    this.document.title = $localize`:@@pageTitle:مركز السلام والدعم النفسي`;
   }
 
   protected switchLanguage(): void {
