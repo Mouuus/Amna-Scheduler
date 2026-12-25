@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="ar" target-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="brandName" datatype="html">
+        <source>مركز السلام والدعم النفسي</source>
+        <target>Salam Center for Psychological Support</target>
+      </trans-unit>
+      <trans-unit id="switchLanguage" datatype="html">
+        <source>English</source>
+        <target>العربية</target>
+      </trans-unit>
+      <trans-unit id="disclaimer" datatype="html">
+        <source> خدمات المركز هي جلسات دعم وتوجيه (لايف كوتشينج) وليست علاجًا طبيًا أو نفسيًا. في حالات الطوارئ يُرجى التوجه لأقرب مستشفى أو الاتصال بالطوارئ. </source>
+        <target> Our services are life coaching and support sessions, not medical or psychiatric treatment. In an emergency, please go to the nearest hospital or call emergency services. </target>
+      </trans-unit>
+      <trans-unit id="homeTitle" datatype="html">
+        <source>احجز جلستك بسهولة</source>
+        <target>Book your session easily</target>
+      </trans-unit>
+      <trans-unit id="homeSubtitle" datatype="html">
+        <source>جلسات دعم وتوجيه عبر الهاتف، مدة الجلسة ساعة واحدة.</source>
+        <target>Support and coaching sessions by phone. Each session is one hour.</target>
+      </trans-unit>
+      <trans-unit id="homeComingSoon" datatype="html">
+        <source>الحجز الإلكتروني متاح قريبًا.</source>
+        <target>Online booking is coming soon.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

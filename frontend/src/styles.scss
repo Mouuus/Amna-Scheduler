@@ -1,0 +1,21 @@
+:root {
+  --brand: #2f6f6a;
+  --on-brand: #ffffff;
+  --bg: #f7f9f8;
+  --text: #1d2b2a;
+  --muted: #5d6e6c;
+  --border: #dde5e3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', system-ui, sans-serif;
+  line-height: 1.6;
+}

@@ -1,0 +1,15 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" i18n="@@brandName">مركز السلام والدعم النفسي</a>
+  <button type="button" class="lang-toggle" (click)="switchLanguage()" i18n="@@switchLanguage">English</button>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <p i18n="@@disclaimer">
+    خدمات المركز هي جلسات دعم وتوجيه (لايف كوتشينج) وليست علاجًا طبيًا أو نفسيًا.
+    في حالات الطوارئ يُرجى التوجه لأقرب مستشفى أو الاتصال بالطوارئ.
+  </p>
+</footer>

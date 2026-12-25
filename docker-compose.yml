@@ -1,0 +1,16 @@
+# Local development database only.
+services:
+  db:
+    image: postgres:17
+    container_name: amna-scheduler-db
+    environment:
+      POSTGRES_DB: amna_scheduler
+      POSTGRES_USER: amna
+      POSTGRES_PASSWORD: amna_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - amna-db-data:/var/lib/postgresql/data
+
+volumes:
+  amna-db-data:

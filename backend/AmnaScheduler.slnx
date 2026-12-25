@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AmnaScheduler.Api/AmnaScheduler.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AmnaScheduler.Tests/AmnaScheduler.Tests.csproj" />
+  </Folder>
+</Solution>
