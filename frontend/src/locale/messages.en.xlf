@@ -6,6 +6,10 @@
         <source>مركز السلام والدعم النفسي</source>
         <target>Salam Center for Psychological Support</target>
       </trans-unit>
+      <trans-unit id="navAdmin" datatype="html">
+        <source>لوحة التحكم</source>
+        <target>Dashboard</target>
+      </trans-unit>
       <trans-unit id="navMyBookings" datatype="html">
         <source>حجوزاتي</source>
         <target>My bookings</target>
@@ -54,6 +58,10 @@
         <source>من فضلك راجع البيانات المدخلة.</source>
         <target>Please check the details you entered.</target>
       </trans-unit>
+      <trans-unit id="errNotStarted" datatype="html">
+        <source>لم يبدأ موعد الجلسة بعد.</source>
+        <target>This session hasn’t started yet.</target>
+      </trans-unit>
       <trans-unit id="errUnauthorized" datatype="html">
         <source>انتهت جلسة الدخول. من فضلك سجّل الدخول مرة أخرى.</source>
         <target>Your session has ended. Please sign in again.</target>
@@ -98,13 +106,377 @@
         <source>حدث خطأ في الاتصال. حاول مرة أخرى.</source>
         <target>Connection problem. Please try again.</target>
       </trans-unit>
-      <trans-unit id="confirmTitle" datatype="html">
-        <source>تأكيد البريد الإلكتروني</source>
-        <target>Confirm your email</target>
+      <trans-unit id="adminWeeklyTitle" datatype="html">
+        <source>ساعات العمل الأسبوعية</source>
+        <target>Weekly hours</target>
+      </trans-unit>
+      <trans-unit id="adminWeeklyHint" datatype="html">
+        <source>حددي الساعات المتاحة لكل يوم. تُقسَّم تلقائيًا إلى جلسات حسب مدة الجلسة في الإعدادات. الحجوزات الحالية لا تتأثر بالتغيير.</source>
+        <target>Set the hours you’re available each day. They’re split into sessions using the session length in Settings. Existing bookings aren’t affected.</target>
       </trans-unit>
       <trans-unit id="loading" datatype="html">
         <source>جارٍ التحميل…</source>
         <target>Loading…</target>
+      </trans-unit>
+      <trans-unit id="adminFrom" datatype="html">
+        <source>من</source>
+        <target>From</target>
+      </trans-unit>
+      <trans-unit id="adminTo" datatype="html">
+        <source>إلى</source>
+        <target>To</target>
+      </trans-unit>
+      <trans-unit id="adminRemove" datatype="html">
+        <source>حذف</source>
+        <target>Remove</target>
+      </trans-unit>
+      <trans-unit id="adminDayOff" datatype="html">
+        <source>إجازة</source>
+        <target>Day off</target>
+      </trans-unit>
+      <trans-unit id="adminAddHours" datatype="html">
+        <source>+ إضافة ساعات</source>
+        <target>+ Add hours</target>
+      </trans-unit>
+      <trans-unit id="adminMidnightHint" datatype="html">
+        <source>لساعات تنتهي عند منتصف الليل اختاري 12:00 ص كوقت نهاية.</source>
+        <target>For hours that end at midnight, choose 12:00 AM as the end time.</target>
+      </trans-unit>
+      <trans-unit id="adminRangeOrder" datatype="html">
+        <source>وقت النهاية يجب أن يكون بعد وقت البداية.</source>
+        <target>End time must be after start time.</target>
+      </trans-unit>
+      <trans-unit id="adminRangeOverlap" datatype="html">
+        <source>يوجد تداخل بين الساعات في نفس اليوم.</source>
+        <target>Some hours overlap on the same day.</target>
+      </trans-unit>
+      <trans-unit id="adminSaveWeekly" datatype="html">
+        <source>حفظ ساعات العمل</source>
+        <target>Save weekly hours</target>
+      </trans-unit>
+      <trans-unit id="adminSaved" datatype="html">
+        <source>تم الحفظ</source>
+        <target>Saved</target>
+      </trans-unit>
+      <trans-unit id="adminOverridesTitle" datatype="html">
+        <source>أيام الإجازة والساعات الإضافية</source>
+        <target>Days off and extra hours</target>
+      </trans-unit>
+      <trans-unit id="adminOverridesHint" datatype="html">
+        <source>لتغيير يوم معين فقط: إجازة (اليوم كله أو جزء منه) أو ساعات إضافية خارج المعتاد.</source>
+        <target>To change one specific date: a day off (all or part of it) or extra hours outside the usual schedule.</target>
+      </trans-unit>
+      <trans-unit id="adminDate" datatype="html">
+        <source>التاريخ</source>
+        <target>Date</target>
+      </trans-unit>
+      <trans-unit id="adminType" datatype="html">
+        <source>النوع</source>
+        <target>Type</target>
+      </trans-unit>
+      <trans-unit id="adminTypeBlocked" datatype="html">
+        <source>إجازة / غير متاح</source>
+        <target>Day off / unavailable</target>
+      </trans-unit>
+      <trans-unit id="adminTypeExtra" datatype="html">
+        <source>ساعات إضافية</source>
+        <target>Extra hours</target>
+      </trans-unit>
+      <trans-unit id="adminWholeDay" datatype="html">
+        <source>اليوم كله</source>
+        <target>Whole day</target>
+      </trans-unit>
+      <trans-unit id="adminOverrideNote" datatype="html">
+        <source>ملاحظة (اختياري)</source>
+        <target>Note (optional)</target>
+      </trans-unit>
+      <trans-unit id="adminAdd" datatype="html">
+        <source>إضافة</source>
+        <target>Add</target>
+      </trans-unit>
+      <trans-unit id="adminNoOverrides" datatype="html">
+        <source>لا توجد تغييرات قادمة.</source>
+        <target>No upcoming changes.</target>
+      </trans-unit>
+      <trans-unit id="adminTypeBlockedShort" datatype="html">
+        <source>إجازة</source>
+        <target>Day off</target>
+      </trans-unit>
+      <trans-unit id="adminTypeExtraShort" datatype="html">
+        <source>ساعات إضافية</source>
+        <target>Extra hours</target>
+      </trans-unit>
+      <trans-unit id="adminDeleteConfirm" datatype="html">
+        <source>حذف هذا التغيير؟</source>
+        <target>Remove this change?</target>
+      </trans-unit>
+      <trans-unit id="adminStatToday" datatype="html">
+        <source>جلسات اليوم</source>
+        <target>Sessions today</target>
+      </trans-unit>
+      <trans-unit id="adminStatWeek" datatype="html">
+        <source>خلال ٧ أيام</source>
+        <target>Next 7 days</target>
+      </trans-unit>
+      <trans-unit id="adminStatUnpaid" datatype="html">
+        <source>غير مدفوعة (<x id="INTERPOLATION" equiv-text="{{ price(s.unpaidTotalEgp) }}"/> جنيه)</source>
+        <target>Unpaid (<x id="INTERPOLATION" equiv-text="{{ price(s.unpaidTotalEgp) }}"/> EGP)</target>
+      </trans-unit>
+      <trans-unit id="adminPrevWeek" datatype="html">
+        <source>الأسبوع السابق</source>
+        <target>Previous week</target>
+      </trans-unit>
+      <trans-unit id="adminThisWeek" datatype="html">
+        <source>من اليوم</source>
+        <target>From today</target>
+      </trans-unit>
+      <trans-unit id="adminNextWeek" datatype="html">
+        <source>الأسبوع التالي</source>
+        <target>Next week</target>
+      </trans-unit>
+      <trans-unit id="adminPickDate" datatype="html">
+        <source>اختر تاريخ البداية</source>
+        <target>Choose start date</target>
+      </trans-unit>
+      <trans-unit id="adminShowCancelled" datatype="html">
+        <source>إظهار الملغاة</source>
+        <target>Show cancelled</target>
+      </trans-unit>
+      <trans-unit id="adminNoBookings" datatype="html">
+        <source>لا توجد حجوزات في هذه الفترة.</source>
+        <target>No bookings in this period.</target>
+      </trans-unit>
+      <trans-unit id="statusConfirmed" datatype="html">
+        <source>مؤكد</source>
+        <target>Confirmed</target>
+      </trans-unit>
+      <trans-unit id="statusCancelled" datatype="html">
+        <source>ملغي</source>
+        <target>Cancelled</target>
+      </trans-unit>
+      <trans-unit id="statusCompleted" datatype="html">
+        <source>تمت</source>
+        <target>Completed</target>
+      </trans-unit>
+      <trans-unit id="statusNoShow" datatype="html">
+        <source>لم يتم الاتصال</source>
+        <target>Missed</target>
+      </trans-unit>
+      <trans-unit id="payPaid" datatype="html">
+        <source>مدفوع</source>
+        <target>Paid</target>
+      </trans-unit>
+      <trans-unit id="payUnpaid" datatype="html">
+        <source>بانتظار الدفع</source>
+        <target>Awaiting payment</target>
+      </trans-unit>
+      <trans-unit id="payRefunded" datatype="html">
+        <source>مسترد</source>
+        <target>Refunded</target>
+      </trans-unit>
+      <trans-unit id="adminWhatsApp" datatype="html">
+        <source>واتساب</source>
+        <target>WhatsApp</target>
+      </trans-unit>
+      <trans-unit id="adminPriceLine" datatype="html">
+        <source>المبلغ: <x id="INTERPOLATION" equiv-text="{{ price(b.priceEgp) }}"/> جنيه</source>
+        <target>Amount: <x id="INTERPOLATION" equiv-text="{{ price(b.priceEgp) }}"/> EGP</target>
+      </trans-unit>
+      <trans-unit id="adminReference" datatype="html">
+        <source>مرجع التحويل:</source>
+        <target>Transfer reference:</target>
+      </trans-unit>
+      <trans-unit id="adminClientNote" datatype="html">
+        <source>ملاحظة العميل:</source>
+        <target>Client note:</target>
+      </trans-unit>
+      <trans-unit id="adminPrivateNote" datatype="html">
+        <source>ملاحظة خاصة (لا يراها العميل)</source>
+        <target>Private note (the client can’t see it)</target>
+      </trans-unit>
+      <trans-unit id="adminSave" datatype="html">
+        <source>حفظ</source>
+        <target>Save</target>
+      </trans-unit>
+      <trans-unit id="adminCancelEdit" datatype="html">
+        <source>إلغاء</source>
+        <target>Cancel</target>
+      </trans-unit>
+      <trans-unit id="adminPrivateNoteShort" datatype="html">
+        <source>ملاحظتي:</source>
+        <target>My note:</target>
+      </trans-unit>
+      <trans-unit id="adminMarkUnpaid" datatype="html">
+        <source>إلغاء تسجيل الدفع</source>
+        <target>Mark as unpaid</target>
+      </trans-unit>
+      <trans-unit id="adminMarkPaid" datatype="html">
+        <source>تم الدفع</source>
+        <target>Mark paid</target>
+      </trans-unit>
+      <trans-unit id="adminMarkDone" datatype="html">
+        <source>تمت الجلسة</source>
+        <target>Session done</target>
+      </trans-unit>
+      <trans-unit id="adminMarkNoShow" datatype="html">
+        <source>لم يتصل</source>
+        <target>Didn’t call</target>
+      </trans-unit>
+      <trans-unit id="adminUndo" datatype="html">
+        <source>تراجع</source>
+        <target>Undo</target>
+      </trans-unit>
+      <trans-unit id="adminEditNote" datatype="html">
+        <source>ملاحظة</source>
+        <target>Note</target>
+      </trans-unit>
+      <trans-unit id="manageReschedule" datatype="html">
+        <source>تغيير الموعد</source>
+        <target>Change time</target>
+      </trans-unit>
+      <trans-unit id="manageCancel" datatype="html">
+        <source>إلغاء الحجز</source>
+        <target>Cancel booking</target>
+      </trans-unit>
+      <trans-unit id="adminRestore" datatype="html">
+        <source>استعادة الحجز</source>
+        <target>Restore booking</target>
+      </trans-unit>
+      <trans-unit id="adminWhatsAppText" datatype="html">
+        <source>مرحبًا <x id="NAME" equiv-text="b.clientName"/>، بخصوص جلستك يوم <x id="DATE" equiv-text="this.formatDay(b.localDate)"/> الساعة <x id="TIME" equiv-text="this.formatTime(b.localStart)"/></source>
+        <target>Hello <x id="NAME" equiv-text="b.clientName"/>, about your session on <x id="DATE" equiv-text="this.formatDay(b.localDate)"/> at <x id="TIME" equiv-text="this.formatTime(b.localStart)"/></target>
+      </trans-unit>
+      <trans-unit id="adminCancelConfirm" datatype="html">
+        <source>إلغاء حجز <x id="NAME" equiv-text="b.clientName"/>؟ سيصبح الموعد متاحًا لغيره. يُفضّل إبلاغ العميل.</source>
+        <target>Cancel <x id="NAME" equiv-text="b.clientName"/>’s booking? The time will open for others. It’s best to let the client know.</target>
+      </trans-unit>
+      <trans-unit id="adminClientsTitle" datatype="html">
+        <source>العملاء</source>
+        <target>Clients</target>
+      </trans-unit>
+      <trans-unit id="adminSearch" datatype="html">
+        <source>ابحثي بالاسم أو الموبايل أو البريد</source>
+        <target>Search by name, mobile or email</target>
+      </trans-unit>
+      <trans-unit id="adminNoClients" datatype="html">
+        <source>لا يوجد عملاء.</source>
+        <target>No clients.</target>
+      </trans-unit>
+      <trans-unit id="adminLastSession" datatype="html">
+        <source>آخر جلسة:</source>
+        <target>Last session:</target>
+      </trans-unit>
+      <trans-unit id="adminTotalSessions" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ c.totalBookings }}"/> جلسة</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ c.totalBookings }}"/> sessions</target>
+      </trans-unit>
+      <trans-unit id="adminUpcomingCount" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ c.upcomingBookings }}"/> قادمة</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ c.upcomingBookings }}"/> upcoming</target>
+      </trans-unit>
+      <trans-unit id="adminUnpaidCount" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ c.unpaidBookings }}"/> غير مدفوعة</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ c.unpaidBookings }}"/> unpaid</target>
+      </trans-unit>
+      <trans-unit id="adminNav" datatype="html">
+        <source>لوحة التحكم</source>
+        <target>Dashboard</target>
+      </trans-unit>
+      <trans-unit id="adminTabBookings" datatype="html">
+        <source>الحجوزات</source>
+        <target>Bookings</target>
+      </trans-unit>
+      <trans-unit id="adminTabAvailability" datatype="html">
+        <source>المواعيد المتاحة</source>
+        <target>Availability</target>
+      </trans-unit>
+      <trans-unit id="adminTabClients" datatype="html">
+        <source>العملاء</source>
+        <target>Clients</target>
+      </trans-unit>
+      <trans-unit id="adminTabSettings" datatype="html">
+        <source>الإعدادات</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="adminSettingsTitle" datatype="html">
+        <source>الإعدادات</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="adminSettingsHint" datatype="html">
+        <source>التغييرات تنطبق على الحجوزات الجديدة فقط.</source>
+        <target>Changes apply to new bookings only.</target>
+      </trans-unit>
+      <trans-unit id="adminSettingsSessions" datatype="html">
+        <source>الجلسات</source>
+        <target>Sessions</target>
+      </trans-unit>
+      <trans-unit id="adminSessionMinutes" datatype="html">
+        <source>مدة الجلسة (دقيقة)</source>
+        <target>Session length (minutes)</target>
+      </trans-unit>
+      <trans-unit id="adminStartInterval" datatype="html">
+        <source>تبدأ الجلسات كل (دقيقة)</source>
+        <target>Sessions start every (minutes)</target>
+      </trans-unit>
+      <trans-unit id="adminBuffer" datatype="html">
+        <source>راحة بين الجلسات (دقيقة)</source>
+        <target>Break between sessions (minutes)</target>
+      </trans-unit>
+      <trans-unit id="adminPrice" datatype="html">
+        <source>سعر الساعة (جنيه)</source>
+        <target>Price per hour (EGP)</target>
+      </trans-unit>
+      <trans-unit id="adminSettingsRules" datatype="html">
+        <source>قواعد الحجز</source>
+        <target>Booking rules</target>
+      </trans-unit>
+      <trans-unit id="adminMinNotice" datatype="html">
+        <source>أقل مدة قبل الموعد للحجز (ساعة)</source>
+        <target>Minimum notice before a session (hours)</target>
+      </trans-unit>
+      <trans-unit id="adminMaxDays" datatype="html">
+        <source>يمكن الحجز حتى (يوم مقدمًا)</source>
+        <target>Bookable up to (days ahead)</target>
+      </trans-unit>
+      <trans-unit id="adminCutoff" datatype="html">
+        <source>آخر موعد للإلغاء أو التغيير (ساعة قبل الجلسة)</source>
+        <target>Last time to cancel or change (hours before the session)</target>
+      </trans-unit>
+      <trans-unit id="adminCutoffHint" datatype="html">
+        <source>0 = يمكن الإلغاء حتى بداية الجلسة.</source>
+        <target>0 = clients can cancel until the session starts.</target>
+      </trans-unit>
+      <trans-unit id="adminMaxUpcoming" datatype="html">
+        <source>أقصى عدد ساعات قادمة للعميل</source>
+        <target>Most upcoming hours per client</target>
+      </trans-unit>
+      <trans-unit id="adminReminder" datatype="html">
+        <source>إرسال التذكير قبل الجلسة بـ (ساعة)</source>
+        <target>Send the reminder before the session (hours)</target>
+      </trans-unit>
+      <trans-unit id="adminSettingsContact" datatype="html">
+        <source>أرقام التواصل والدفع</source>
+        <target>Contact and payment numbers</target>
+      </trans-unit>
+      <trans-unit id="adminCallNumber" datatype="html">
+        <source>رقم الاتصال للجلسات</source>
+        <target>Number clients call for sessions</target>
+      </trans-unit>
+      <trans-unit id="adminCashNumber" datatype="html">
+        <source>رقم فودافون كاش</source>
+        <target>Vodafone Cash number</target>
+      </trans-unit>
+      <trans-unit id="adminWhatsAppNumber" datatype="html">
+        <source>رقم واتساب (اختياري)</source>
+        <target>WhatsApp number (optional)</target>
+      </trans-unit>
+      <trans-unit id="adminWhatsAppHint" datatype="html">
+        <source>يظهر للعميل زر &quot;راسلنا على واتساب&quot; إذا أضفتِ رقمًا.</source>
+        <target>If you add a number, clients see a “Message us on WhatsApp” button.</target>
+      </trans-unit>
+      <trans-unit id="confirmTitle" datatype="html">
+        <source>تأكيد البريد الإلكتروني</source>
+        <target>Confirm your email</target>
       </trans-unit>
       <trans-unit id="confirmDone" datatype="html">
         <source>تم تأكيد بريدك وتفعيل حسابك. أهلًا بك!</source>
@@ -358,22 +730,6 @@
         <source>تم تغيير موعد حجزك.</source>
         <target>Your booking time has been changed.</target>
       </trans-unit>
-      <trans-unit id="statusConfirmed" datatype="html">
-        <source>مؤكد</source>
-        <target>Confirmed</target>
-      </trans-unit>
-      <trans-unit id="statusCancelled" datatype="html">
-        <source>ملغي</source>
-        <target>Cancelled</target>
-      </trans-unit>
-      <trans-unit id="statusCompleted" datatype="html">
-        <source>تمت</source>
-        <target>Completed</target>
-      </trans-unit>
-      <trans-unit id="statusNoShow" datatype="html">
-        <source>لم يتم الاتصال</source>
-        <target>Missed</target>
-      </trans-unit>
       <trans-unit id="manageSessionLineTwo" datatype="html">
         <source>جلسة هاتفية لمدة ساعتين · بتوقيت القاهرة · باسم <x id="INTERPOLATION" equiv-text="{{ b.fullName }}"/></source>
         <target>Two-hour phone session · Cairo time · for <x id="INTERPOLATION" equiv-text="{{ b.fullName }}"/></target>
@@ -454,14 +810,6 @@
         <source>راسلنا على واتساب</source>
         <target>Message us on WhatsApp</target>
       </trans-unit>
-      <trans-unit id="manageReschedule" datatype="html">
-        <source>تغيير الموعد</source>
-        <target>Change time</target>
-      </trans-unit>
-      <trans-unit id="manageCancel" datatype="html">
-        <source>إلغاء الحجز</source>
-        <target>Cancel booking</target>
-      </trans-unit>
       <trans-unit id="whatsAppAboutBooking" datatype="html">
         <source>مرحبًا، بخصوص حجزي يوم <x id="WHEN" equiv-text="this.when()"/></source>
         <target>Hello, about my booking on <x id="WHEN" equiv-text="this.when()"/></target>
@@ -497,14 +845,6 @@
       <trans-unit id="myPast" datatype="html">
         <source>السابقة والملغاة</source>
         <target>Past and cancelled</target>
-      </trans-unit>
-      <trans-unit id="payPaid" datatype="html">
-        <source>مدفوع</source>
-        <target>Paid</target>
-      </trans-unit>
-      <trans-unit id="payUnpaid" datatype="html">
-        <source>بانتظار الدفع</source>
-        <target>Awaiting payment</target>
       </trans-unit>
     </body>
   </file>

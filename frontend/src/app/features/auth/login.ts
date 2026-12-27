@@ -100,7 +100,7 @@ export class Login {
     this.error.set(null);
     this.resent.set(false);
     request.subscribe({
-      next: me => this.router.navigateByUrl(me.roles.includes('Admin') && !this.returnUrl() ? '/' : safeReturnUrl(this.returnUrl())),
+      next: me => this.router.navigateByUrl(me.roles.includes('Admin') && !this.returnUrl() ? '/admin' : safeReturnUrl(this.returnUrl())),
       error: err => {
         const code = apiErrorCode(err);
         this.errorCode.set(code);

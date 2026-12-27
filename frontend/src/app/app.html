@@ -2,7 +2,9 @@
   <a class="brand" routerLink="/" i18n="@@brandName">مركز السلام والدعم النفسي</a>
   <nav class="actions">
     @if (auth.me(); as me) {
-      @if (!auth.isAdmin()) {
+      @if (auth.isAdmin()) {
+        <a class="nav-link" routerLink="/admin" i18n="@@navAdmin">لوحة التحكم</a>
+      } @else {
         <a class="nav-link" routerLink="/my-bookings" i18n="@@navMyBookings">حجوزاتي</a>
       }
       <button type="button" class="nav-link" (click)="logout()" i18n="@@navLogout">خروج</button>

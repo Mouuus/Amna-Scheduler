@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
+using AmnaScheduler.Api.Admin;
 using AmnaScheduler.Api.Auth;
 using AmnaScheduler.Api.Bookings;
 using AmnaScheduler.Api.Data;
@@ -18,6 +19,8 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<SlotService>();
 builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<AdminService>();
+builder.Services.AddSingleton<NoteProtector>();
 builder.Services.AddSingleton<IGoogleTokenValidator, GoogleTokenValidator>();
 builder.Services.AddSingleton<IAppEmailSender, LoggingEmailSender>();
 builder.Services.AddProblemDetails();
@@ -70,6 +73,9 @@ builder.Services.AddRateLimiter(o =>
 
 var app = builder.Build();
 
+// Fail at startup, not on the first note, if the notes key is missing or invalid.
+app.Services.GetRequiredService<NoteProtector>();
+
 app.UseExceptionHandler();
 app.UseRateLimiter();
 app.UseAuthentication();
@@ -77,6 +83,7 @@ app.UseAuthorization();
 app.MapPublicEndpoints();
 app.MapAuthEndpoints();
 app.MapBookingEndpoints();
+app.MapAdminEndpoints();
 
 if (app.Environment.IsDevelopment())
 {

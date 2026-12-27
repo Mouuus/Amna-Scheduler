@@ -70,6 +70,7 @@ export type ApiErrorCode =
   | 'not_active'
   | 'limit_reached'
   | 'not_found'
+  | 'not_started'
   | 'unauthorized'
   | 'forbidden'
   | 'email_taken'

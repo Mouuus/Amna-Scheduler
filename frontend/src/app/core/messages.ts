@@ -15,6 +15,8 @@ export function errorMessage(code: ApiErrorCode): string {
       return $localize`:@@errNotFound:لم نجد هذا الحجز. تأكد من الرابط.`;
     case 'validation':
       return $localize`:@@errValidation:من فضلك راجع البيانات المدخلة.`;
+    case 'not_started':
+      return $localize`:@@errNotStarted:لم يبدأ موعد الجلسة بعد.`;
     case 'unauthorized':
       return $localize`:@@errUnauthorized:انتهت جلسة الدخول. من فضلك سجّل الدخول مرة أخرى.`;
     case 'forbidden':

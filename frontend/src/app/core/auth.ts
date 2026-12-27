@@ -108,7 +108,9 @@ export const authGuard: CanActivateFn = async (_route, state) => {
 export const guestGuard: CanActivateFn = async () => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  return (await auth.ensureLoaded()) ? router.createUrlTree(['/my-bookings']) : true;
+  const me = await auth.ensureLoaded();
+  if (!me) return true;
+  return router.createUrlTree([me.roles.includes('Admin') ? '/admin' : '/my-bookings']);
 };
 
 /** Accepts only in-app paths, so a crafted link can't send people to another site after login. */

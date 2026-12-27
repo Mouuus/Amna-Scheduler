@@ -45,6 +45,22 @@ confirmation or reset link from there.
 - Admin account: created on startup from `SeedAdmin:Email` / `SeedAdmin:Password` / `SeedAdmin:Name`
   if it doesn't exist. In production, set these as environment variables for the first start, then remove them.
 
+## Admin portal
+
+Sign in with the admin account and open **لوحة التحكم** (`/admin`):
+
+- **Bookings:** week view with today/next-7-days/unpaid totals; mark paid or unpaid, session done or no-show
+  (after the start time), cancel or restore, reschedule, and a private note per booking.
+- **Availability:** weekly hours (several ranges per day; 00:00 as an end time means midnight), plus
+  per-date days off (whole or partial) and extra hours.
+- **Clients:** search by name, mobile or email, with session, upcoming and unpaid counts.
+- **Settings:** session length and spacing, buffer, price, notice period, booking horizon, cancellation
+  cutoff, per-client limit, reminder time, and the call, Vodafone Cash and WhatsApp numbers.
+
+Private notes are encrypted (AES-256-GCM) with `Encryption:NotesKey` (32 random bytes, base64), which is
+kept outside the database. The dev key is in `appsettings.Development.json`. **In production, set it as an
+environment variable and back it up.** The API refuses to start without it, and notes can't be read without it.
+
 ## Tests
 
 ```bash
@@ -62,6 +78,7 @@ cd frontend && npx ng test --watch=false
 - `POST /api/bookings` (signed-in client): book a slot (instantly confirmed)
 - `GET /api/bookings/mine`: the signed-in client's bookings
 - `GET /api/bookings/manage/{token}`, `POST …/cancel`, `POST …/reschedule`, `POST …/payment-reference` (owner or admin only)
+- Admin only: `GET /api/admin/summary`, `GET /api/admin/bookings?from&to`, `POST /api/admin/bookings/{id}/status|payment`, `PUT /api/admin/bookings/{id}/note`, `GET /api/admin/availability`, `PUT /api/admin/availability/weekly`, `POST|DELETE /api/admin/availability/overrides`, `GET|PUT /api/admin/settings`, `GET /api/admin/clients?search`
 
 Backend tests marked `Category=Integration` need the Docker database running. To run only
 the unit tests: `dotnet test --filter Category!=Integration`.
@@ -100,6 +117,6 @@ makes double booking impossible at the database level.
 - [x] Phase 1: availability engine + tests
 - [x] Phase 2: public booking flow (book, confirm, pay instructions, reschedule, cancel)
 - [x] Accounts: email/password + Google sign-in, roles, booking ownership
-- [ ] Phase 3: admin portal
+- [x] Phase 3: admin portal (bookings, availability, clients, settings, encrypted notes)
 - [ ] Phase 4: email + reminders
 - [ ] Phase 5: polish and deployment
